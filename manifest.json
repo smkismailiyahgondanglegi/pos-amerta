@@ -1,0 +1,37 @@
+{
+  "name": "POS Amerta — Kasir Depot Air Rebus Amerta",
+  "short_name": "POS Amerta",
+  "description": "Kasir Depot Air Rebus Amerta — Gondanglegi, Malang",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#083a6b",
+  "theme_color": "#083a6b",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "logo-galon.png",
+      "sizes": "386x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
