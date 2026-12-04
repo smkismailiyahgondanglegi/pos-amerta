@@ -403,7 +403,7 @@
   </div>
   <div class="backup-bar" id="backupBar">
     <div class="backup-in">
-      <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg> Data tersimpan selama aplikasi terbuka — unduh rekap agar tidak kehilangan data.</p>
+      <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg> Data tersimpan otomatis di perangkat ini — unduh rekap berkala sebagai cadangan.</p>
       <div class="backup-btns">
         <button class="btn-backup" type="button" id="btnBackupTop"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Backup</button>
         <button class="btn-backup" type="button" id="btnDismissBackup"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span> Ingatkan Lagi</button>
@@ -701,7 +701,7 @@
     <button class="back-link" type="button" data-goto="laporan">‹ Kembali ke Laporan</button>
     <h2 class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7.5" width="14.5" height="11" rx="2"/><circle cx="9.2" cy="13" r="2.5"/><path d="M21.5 2.5 15 9"/><path d="M16 2.5h5.5V8"/></svg> Laporan Pengeluaran</h2>
     <div class="summary-grid" style="grid-template-columns:repeat(3,1fr)">
-      <div class="sum-card"><div class="lbl">Total Pengeluaran</div><div class="val" id="lapExpTotal" style="color:var(--red)">Rp0</div><div class="sub">semua catatan sesi ini</div></div>
+      <div class="sum-card"><div class="lbl">Total Pengeluaran</div><div class="val" id="lapExpTotal" style="color:var(--red)">Rp0</div><div class="sub">semua catatan tersimpan</div></div>
       <div class="sum-card"><div class="lbl">Hari Ini</div><div class="val" id="lapExpToday" style="color:var(--red)">Rp0</div><div class="sub">pengeluaran hari ini</div></div>
       <div class="sum-card"><div class="lbl">Jumlah Catatan</div><div class="val" id="lapExpCount">0</div><div class="sub">kali pengeluaran</div></div>
     </div>
@@ -984,7 +984,7 @@
 
       <div class="card set-panel" id="panel-backup">
         <div class="card-head"><h2>Backup Restore — Cadangan Data</h2></div>
-        <p style="font-size:14.5px;color:var(--muted)">Unduh seluruh transaksi &amp; pembelian sesi ini sebagai file CSV untuk rekap harian. File CSV bisa dibuka di Excel / Google Sheets sebagai arsip (restore) catatan penjualan.</p>
+        <p style="font-size:14.5px;color:var(--muted)">Unduh seluruh transaksi &amp; pembelian tersimpan sebagai file CSV untuk rekap harian. File CSV bisa dibuka di Excel / Google Sheets sebagai arsip (restore) catatan penjualan.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
           <button class="btn btn-blue" type="button" id="btnCsv2">Unduh Rekap CSV</button>
           <button class="btn btn-outline" type="button" id="btnCsvBuy">Unduh Pembelian CSV</button>
@@ -1001,15 +1001,15 @@
         <input class="fi" id="setAddr" type="text" value="Jl. Sumber Iman RT 01 RW 01 Ganjaran, Gondanglegi, Malang" />
         <label class="fl" for="setWa">Nomor WhatsApp</label>
         <input class="fi" id="setWa" type="tel" value="0857-4875-1764" />
-        <p class="hint">Profil ini tampil di struk. Perubahan berlaku untuk sesi ini.</p>
+        <p class="hint">Profil ini tampil di struk. Perubahan tersimpan di perangkat ini.</p>
       </div>
 
       <div class="card set-panel" id="panel-hapus">
         <div class="card-head"><h2 style="color:var(--red)">Hapus Data</h2></div>
-        <p style="font-size:14.5px;color:var(--muted)">Menghapus semua transaksi, pembelian, dan pengeluaran yang tercatat di sesi ini. Produk, pelanggan, dan pengaturan tidak ikut terhapus. Unduh Backup dulu bila masih dibutuhkan.</p>
+        <p style="font-size:14.5px;color:var(--muted)">Menghapus semua transaksi, pembelian, dan pengeluaran yang tersimpan di perangkat ini. Produk, pelanggan, dan pengaturan tidak ikut terhapus. Unduh Backup dulu bila masih dibutuhkan.</p>
         <button class="btn btn-block" type="button" id="btnWipeAsk" style="margin-top:12px;background:var(--red);color:#fff">Hapus Semua Data Sesi Ini</button>
         <div id="wipeConfirm" class="hidden" style="margin-top:12px">
-          <p style="font-size:14.5px;font-weight:700">Yakin hapus semua data sesi ini? Tindakan ini tidak bisa dibatalkan.</p>
+          <p style="font-size:14.5px;font-weight:700">Yakin hapus semua data tersimpan? Tindakan ini tidak bisa dibatalkan.</p>
           <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">
             <button class="btn" type="button" id="btnWipeYes" style="background:var(--red);color:#fff;flex:1">Ya, Hapus</button>
             <button class="btn btn-outline" type="button" id="btnWipeNo" style="flex:1">Batal</button>
@@ -1045,7 +1045,7 @@
     <button class="back-link" type="button" data-goto="home">‹ Kembali ke Beranda</button>
     <h2 class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5h.01M18 14.5h.01"/></svg> Pengeluaran</h2>
     <div class="summary-grid" style="grid-template-columns:repeat(2,1fr)">
-      <div class="sum-card"><div class="lbl">Total Pengeluaran</div><div class="val" id="expTotal" style="color:var(--red)">Rp0</div><div class="sub">semua catatan sesi ini</div></div>
+      <div class="sum-card"><div class="lbl">Total Pengeluaran</div><div class="val" id="expTotal" style="color:var(--red)">Rp0</div><div class="sub">semua catatan tersimpan</div></div>
       <div class="sum-card"><div class="lbl">Pengeluaran Hari Ini</div><div class="val" id="expToday" style="color:var(--red)">Rp0</div><div class="sub" id="expTodaySub">0 catatan</div></div>
     </div>
     <div class="pos-grid">
@@ -1163,8 +1163,52 @@
     expenses: [],
     cart: [],
     nextTx: 1, nextProd: 6, nextCust: 13, nextBuy: 1, nextExp: 1,
-    lastReceipt: null
+    lastReceipt: null,
+    settings: { ongBase: 2000, ongKm: 1500, ongMin: 3000, ongFree: 100000 }
   };
+
+  /* ---------- penyimpanan otomatis di perangkat ---------- */
+  var STORAGE_KEY = "pos-amerta-state-v1";
+  function reviveDates(list){
+    if(!Array.isArray(list)) return [];
+    list.forEach(function(item){ if(item && item.date) item.date = new Date(item.date); });
+    return list;
+  }
+  function loadState(){
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if(!raw) return;
+      var saved = JSON.parse(raw);
+      if(!saved || typeof saved !== "object") return;
+      ["products","customers","cart"].forEach(function(k){ if(Array.isArray(saved[k])) state[k] = saved[k]; });
+      ["transactions","purchases","expenses"].forEach(function(k){ state[k] = reviveDates(saved[k]); });
+      ["nextTx","nextProd","nextCust","nextBuy","nextExp"].forEach(function(k){
+        if(Number.isFinite(saved[k]) && saved[k] > 0) state[k] = saved[k];
+      });
+      if(saved.settings && typeof saved.settings === "object"){
+        ["ongBase","ongKm","ongMin","ongFree"].forEach(function(k){
+          if(Number.isFinite(saved.settings[k])) state.settings[k] = saved.settings[k];
+        });
+      }
+      state.lastReceipt = null;
+    } catch(e) {}
+  }
+  function saveState(){
+    try {
+      var baseEl = document.getElementById("setOngBase");
+      if(baseEl){
+        state.settings = {
+          ongBase: parseFloat(baseEl.value)||0,
+          ongKm: parseFloat(document.getElementById("setOngKm").value)||0,
+          ongMin: parseFloat(document.getElementById("setOngMin").value)||0,
+          ongFree: parseFloat(document.getElementById("setOngFree").value)||0
+        };
+      }
+      var copy = Object.assign({}, state, { lastReceipt: null });
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(copy));
+    } catch(e) {}
+  }
+  loadState();
 
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
@@ -1955,7 +1999,7 @@
     state.purchases.forEach(function(b){ ev.push({d:b.date, txt:"Pembelian " + b.item + " ×" + b.qty + " · " + rp(b.qty*b.price)}); });
     state.expenses.forEach(function(e){ ev.push({d:e.date, txt:"Pengeluaran " + e.name + " (" + e.cat + ") · " + rp(e.amt)}); });
     ev.sort(function(a,b){ return b.d - a.d; });
-    if(!ev.length){ box.innerHTML = '<p class="empty-note">Belum ada aktivitas tercatat di sesi ini.</p>'; return; }
+    if(!ev.length){ box.innerHTML = '<p class="empty-note">Belum ada aktivitas tercatat.</p>'; return; }
     box.innerHTML = ev.slice(0,30).map(function(e){
       return '<div class="tx-item"><div class="tx-main"><div class="t1" style="font-size:13.5px">' + esc(e.txt) + '</div><div class="t2">' + fmtDate(e.d) + " · " + fmtTime(e.d) + '</div></div></div>';
     }).join("");
@@ -1983,15 +2027,29 @@
     state.nextTx = 1; state.nextBuy = 1; state.nextExp = 1; state.lastReceipt = null;
     $("wipeConfirm").classList.add("hidden");
     renderAll();
-    toast("Semua data sesi ini sudah dihapus");
+    toast("Semua data tersimpan sudah dihapus");
   });
 
   /* ---------- render all ---------- */
+  function applySavedSettings(){
+    $("setOngBase").value = state.settings.ongBase;
+    $("setOngKm").value = state.settings.ongKm;
+    $("setOngMin").value = state.settings.ongMin;
+    $("setOngFree").value = state.settings.ongFree;
+  }
   function renderAll(){
     renderHome(); renderProdGrid(); renderCart(); renderCustomerSelect();
     renderQuick(); renderReport(); renderLedger(); renderLapStok(); renderLapPengeluaran(); renderLapPiutang(); renderLapPembayaran(); renderBuy(); renderProducts(); renderStock(); renderCustomers(); renderCash();
     renderExpenses(); renderDebt(); renderCatalog();
+    saveState();
   }
+  applySavedSettings();
+  ["setOngBase","setOngKm","setOngMin","setOngFree"].forEach(function(id){
+    $(id).addEventListener("input", saveState);
+    $(id).addEventListener("change", saveState);
+  });
+  document.addEventListener("click", function(){ setTimeout(saveState, 0); });
+  window.addEventListener("pagehide", saveState);
   renderAll();
 })();
 </script>
