@@ -785,8 +785,16 @@
         <div class="tot-box"><div class="tot-row grand"><span>Total Pembelian</span><span id="buyTotal">Rp0</span></div></div>
         <button class="btn btn-blue btn-block" type="button" id="btnBuy" style="margin-top:14px">Simpan Pembelian</button>
       </div>
-      <div class="card" style="margin-bottom:0">
-        <div class="card-head"><h2>Riwayat Pembelian</h2></div>
+      <div class="card tx-ledger-card" style="margin-bottom:0">
+        <div class="tx-ledger-head">
+          <button class="tx-head-btn" type="button" id="buyHeadMenu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+          <h2>Pembelian</h2>
+          <button class="tx-head-btn" type="button" id="buyHeadBarcode" aria-label="Pembelian baru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 5v14M8 5v14M11 5v14M15 5v14M18 5v14M21 5v14"/></svg></button>
+          <button class="tx-head-btn" type="button" id="buyHeadCsv" aria-label="Unduh pembelian Excel CSV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/></svg></button>
+          <button class="tx-head-btn" type="button" id="buyHeadSearch" aria-label="Cari pembelian"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+          <button class="tx-head-btn" type="button" id="buyHeadDots" aria-label="Menu pembelian"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+        </div>
+        <div class="tx-search-row" id="buySearchRow"><input class="fi" id="inpBuySearch" type="search" placeholder="Cari nama barang atau keterangan…" /></div>
         <div id="buyList"></div>
       </div>
     </div>
@@ -1704,11 +1712,27 @@
     if(prevBuyProd) $("buyProduct").value = prevBuyProd;
     var q = parseFloat($("buyQty").value)||0, pr = parseFloat($("buyPrice").value)||0;
     $("buyTotal").textContent = rp(q*pr);
-    $("buyList").innerHTML = state.purchases.length ? state.purchases.map(function(b){
-      return '<div class="tx-item"><div class="tx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/><path d="M1 3h22l-2.2 5H3.2L1 3z"/></svg></div>'+
-      '<div class="tx-main"><div class="t1">'+esc(b.item)+'</div><div class="t2">'+b.qty+' × '+rp(b.price)+(b.note?" · "+esc(b.note):"")+' · '+fmtTime(b.date)+'</div></div>'+
-      '<div class="tx-amt"><div class="a1">'+rp(b.qty*b.price)+'</div><span class="pill pill-keluar">Keluar</span></div></div>';
-    }).join("") : '<p class="empty-note">Belum ada pembelian tercatat.</p>';
+    var bq = (window.__buyQuery||"").trim().toLowerCase();
+    var buys = state.purchases.filter(function(b){ return !bq || (b.item+" "+(b.note||"")).toLowerCase().indexOf(bq)>=0; });
+    if(!buys.length){ $("buyList").innerHTML = '<p class="empty-note" style="padding:16px 18px">'+(state.purchases.length?"Tidak ada pembelian yang cocok dengan pencarian.":"Belum ada pembelian tercatat.")+'</p>'; }
+    else {
+      var groups=[], map={};
+      buys.forEach(function(b){ var k=todayKey(b.date); if(!map[k]){ map[k]={date:b.date,items:[]}; groups.push(map[k]); } map[k].items.push(b); });
+      $("buyList").innerHTML = groups.map(function(g){
+        var total=g.items.reduce(function(sum,b){return sum+b.qty*b.price;},0);
+        var label=g.date.getDate()+" "+["JAN","FEB","MAR","APR","MEI","JUN","JUL","AGU","SEP","OKT","NOV","DES"][g.date.getMonth()]+" "+g.date.getFullYear();
+        return '<div class="ledger-day"><span class="ld-date">'+label+'</span><span class="ld-total">'+rp(total)+'</span><span class="ld-count">'+g.items.length+'</span></div>'+
+        g.items.map(function(b){
+          var amt=b.qty*b.price;
+          return '<div class="led-item">'+
+            '<div class="led-r1"><span class="led-amt">'+rp(amt)+'</span><span class="led-time">'+fmtTime(b.date)+'</span><span class="led-code">#'+b.id+'</span></div>'+
+            '<div class="led-r2"><span class="led-dash">-</span><span class="led-items">'+esc(b.item.toUpperCase())+':'+b.qty+'</span></div>'+
+            '<div class="led-r3"><span class="led-left-icons"><span class="led-gray-sq"></span><span class="led-ic-btn">'+receiptSvg+'</span></span><span class="led-status debt">- '+rp(amt)+'</span></div>'+
+            '<div class="led-r4"><svg class="led-note-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h14v20l-2.3-1.7L14.4 22l-2.4-1.7L9.6 22l-2.3-1.7L5 22z"/><path d="M8 7h8v2H8zm0 4h8v2H8zm0 4h5v2H8z" fill="#fff"/></svg><span class="led-cust">'+esc((b.note||b.item).toUpperCase())+'</span></div>'+
+          '</div>';
+        }).join("");
+      }).join("");
+    }
   }
   $("buyQty").addEventListener("input", renderBuy);
   $("buyPrice").addEventListener("input", renderBuy);
@@ -1725,6 +1749,13 @@
     renderAll();
     toast("Pembelian berhasil dicatat");
   });
+
+  $("buyHeadSearch").addEventListener("click", function(){ var r=$("buySearchRow"); r.classList.toggle("open"); if(r.classList.contains("open")) $("inpBuySearch").focus(); });
+  $("inpBuySearch").addEventListener("input", function(){ window.__buyQuery=this.value; renderBuy(); });
+  $("buyHeadCsv").addEventListener("click", function(){ var b=$("btnCsvBuy"); if(b) b.click(); });
+  $("buyHeadBarcode").addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); $("buyItem").focus(); });
+  $("buyHeadMenu").addEventListener("click", function(){ $("btnDrawer").click(); });
+  $("buyHeadDots").addEventListener("click", function(){ toast("Pembelian tercatat di daftar ini"); });
 
   /* ---------- produk & stok ---------- */
   function renderProducts(){
