@@ -242,34 +242,41 @@
   .pill-utang{background:var(--amber-bg);color:var(--amber)}
   .pill-keluar{background:var(--red-bg);color:var(--red)}
 
-  /* ledger transaksi — grup per hari (ala daftar transaksi) */
-  .ledger-day{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:var(--blue-50);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:18px 0 2px}
-  .ledger-day:first-child{margin-top:2px}
-  .ledger-day .ld-date{font-weight:800;font-size:14.5px;text-transform:uppercase;letter-spacing:.3px}
-  .ledger-day .ld-total{font-weight:800;font-size:15.5px;color:var(--blue-700)}
-  @media (prefers-color-scheme: dark){.ledger-day .ld-total{color:var(--blue-500)}}
-  .ledger-day .ld-count{font-weight:800;font-size:14.5px;text-align:right}
-  .led-item{padding:11px 2px 12px;border-bottom:1px solid var(--line)}
-  .led-item:last-child{border-bottom:none}
+  /* ledger transaksi — persis daftar transaksi referensi */
+  .tx-ledger-card{padding:0 !important;overflow:hidden;background:#fff;color:#111}
+  .tx-ledger-head{background:#0a4d8c;color:#fff;display:flex;align-items:center;gap:6px;padding:10px 14px}
+  .tx-ledger-head h2{font-size:24px;font-weight:600;margin-right:auto;margin-left:14px}
+  .tx-head-btn{width:44px;height:44px;min-height:44px;border:none;background:transparent;color:#fff;display:grid;place-items:center;padding:0}
+  .tx-head-btn svg{width:29px;height:29px}
+  .tx-search-row{display:none;padding:10px 14px;background:#fff}
+  .tx-search-row.open{display:block}
+  .ledger-day{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:#fff;padding:15px 18px 12px;border-top:14px solid #e8e8e8}
+  .ledger-day:first-child{border-top:none}
+  .ledger-day .ld-date{font-weight:700;font-size:19px;text-transform:uppercase}
+  .ledger-day .ld-total{font-weight:700;font-size:21px;color:#0a5da8}
+  .ledger-day .ld-count{font-weight:700;font-size:19px;text-align:right}
+  .led-item{padding:14px 18px 16px;border-bottom:1px solid #ddd;background:#fff}
   .led-r1{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:10px}
-  .led-amt{font-weight:800;font-size:16.5px;color:var(--blue-700)}
-  @media (prefers-color-scheme: dark){.led-amt{color:var(--blue-500)}}
-  .led-time{font-size:14.5px;text-align:center}
-  .led-code{font-size:14px;font-weight:600;text-align:right;letter-spacing:.2px}
-  .led-r2{display:flex;justify-content:space-between;gap:10px;margin-top:3px}
-  .led-dash{color:var(--muted)}
-  .led-items{font-size:13.5px;color:var(--muted);text-transform:uppercase;text-align:right}
-  .led-r3{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:7px}
-  .led-status{font-weight:800;font-size:14.5px}
-  .led-status.ok{color:var(--green)}
-  .led-status.debt{color:var(--red)}
-  .led-r4{margin-top:5px}
-  .led-cust{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.2px}
-  .led-ic-btn{width:36px;height:36px;min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--green-bg);color:var(--green);display:grid;place-items:center;padding:0;flex:none}
-  .led-ic-btn svg{width:19px;height:19px}
-  .led-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-  .fab-jual{position:fixed;right:16px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:45;width:64px;height:64px;min-height:64px;border-radius:50%;border:none;background:radial-gradient(circle at 32% 28%,#e05252,#b42323);color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(180,35,35,.45);padding:0}
-  .fab-jual svg{width:30px;height:30px}
+  .led-amt{font-weight:700;font-size:21px;color:#0a5da8}
+  .led-time{font-size:19px;text-align:center}
+  .led-code{font-size:19px;text-align:right}
+  .led-r2{display:flex;justify-content:space-between;gap:10px;margin-top:5px}
+  .led-dash{color:#333;font-size:18px}
+  .led-items{font-size:18px;color:#777;text-transform:uppercase;text-align:right}
+  .led-r3{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+  .led-left-icons{display:flex;align-items:center;gap:8px}
+  .led-gray-sq{width:30px;height:30px;border-radius:5px;background:#f0f0f0;display:inline-block}
+  .led-status{font-weight:700;font-size:18px}
+  .led-status.ok{color:#1e7d32}
+  .led-status.debt{color:#c62828}
+  .led-r4{margin-top:8px;display:flex;align-items:center;gap:7px}
+  .led-cust{font-size:18px;text-transform:uppercase}
+  .led-note-ic{width:30px;height:30px;color:#2e7d32;flex:none}
+  .led-ic-btn{width:34px;height:34px;min-height:34px;border-radius:5px;border:2px solid #2e7d32;background:#fff;color:#2e7d32;display:grid;place-items:center;padding:0;flex:none}
+  .led-ic-btn svg{width:20px;height:20px}
+  .led-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .fab-jual{position:fixed;right:18px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:45;width:72px;height:72px;min-height:72px;border-radius:50%;border:none;background:#c62828;color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.35);padding:0}
+  .fab-jual svg{width:34px;height:34px}
   .fab-jual:active{transform:scale(.94)}
 
   /* ---------- Kasir ---------- */
@@ -593,14 +600,19 @@
         </button>
       </div>
     </div>
-    <div class="card" style="margin-top:16px">
-      <div class="card-head">
-        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3.5 2"/></svg> Riwayat Transaksi</h2>
+    <div class="card tx-ledger-card" style="margin-top:16px">
+      <div class="tx-ledger-head">
+        <button class="tx-head-btn" type="button" id="txHeadMenu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <h2>Transaksi</h2>
+        <button class="tx-head-btn" type="button" id="txHeadBarcode" aria-label="Transaksi baru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 5v14M8 5v14M11 5v14M15 5v14M18 5v14M21 5v14"/></svg></button>
+        <button class="tx-head-btn" type="button" id="txHeadCsv" aria-label="Unduh rekap Excel CSV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/></svg></button>
+        <button class="tx-head-btn" type="button" id="txHeadSearch" aria-label="Cari transaksi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+        <button class="tx-head-btn" type="button" id="txHeadDots" aria-label="Menu transaksi"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
       </div>
-      <label class="fl" for="inpTxSearch" style="margin-top:0">Cari Transaksi</label>
-      <input class="fi" id="inpTxSearch" type="search" placeholder="Cari nama pelanggan, kode, produk, atau catatan…" />
-      <div id="txLedger" style="margin-top:8px"></div>
-      <p class="hint">Ketuk ikon struk hijau untuk melihat struk lagi. Transaksi belum lunas bisa langsung ditandai lunas dari daftar ini.</p>
+      <div class="tx-search-row" id="txSearchRow">
+        <input class="fi" id="inpTxSearch" type="search" placeholder="Cari nama pelanggan, kode, produk, atau catatan…" />
+      </div>
+      <div id="txLedger"></div>
     </div>
     <button class="fab-jual" type="button" id="fabJual" aria-label="Transaksi baru — kembali ke formulir kasir">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/><path d="M12 4v6M9 7h6"/></svg>
@@ -1446,13 +1458,13 @@
     var sisa = tx.total-(tx.paid||0);
     var statusHtml = tx.status==="lunas"
       ? '<span class="led-status ok">Lunas</span>'
-      : '<span class="led-status debt">− '+rp(sisa)+'</span>';
+      : '<span class="led-status debt">- '+rp(sisa)+'</span>';
     var custLine = esc(tx.customerName.toUpperCase()) + (tx.note ? " — "+esc(tx.note.toUpperCase()) : "");
     return '<div class="led-item">'+
       '<div class="led-r1"><span class="led-amt">'+rp(tx.total)+'</span><span class="led-time">'+fmtTime(tx.date)+'</span><span class="led-code">'+esc(tx.code||"")+'</span></div>'+
       '<div class="led-r2"><span class="led-dash">–</span><span class="led-items">'+itemsTxt+'</span></div>'+
-      '<div class="led-r3"><button type="button" class="led-ic-btn" data-struk="'+tx.id+'" aria-label="Lihat struk transaksi '+esc(tx.code||"")+'">'+receiptSvg+'</button>'+statusHtml+'</div>'+
-      '<div class="led-r4"><span class="led-cust">'+custLine+'</span></div>'+
+      '<div class="led-r3"><span class="led-left-icons"><span class="led-gray-sq"></span><button type="button" class="led-ic-btn" data-struk="'+tx.id+'" aria-label="Lihat struk transaksi '+esc(tx.code||"")+'">'+receiptSvg+'</button></span>'+statusHtml+'</div>'+
+      '<div class="led-r4"><svg class="led-note-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h14v20l-2.3-1.7L14.4 22l-2.4-1.7L9.6 22l-2.3-1.7L5 22z"/><path d="M8 7h8v2H8zm0 4h8v2H8zm0 4h5v2H8z" fill="#fff"/></svg><span class="led-cust">'+custLine+'</span></div>'+
       (tx.status!=="lunas" ? '<div class="led-actions"><button type="button" class="mini-btn" data-lunasled="'+tx.id+'">Tandai Lunas</button></div>' : '')+
     '</div>';
   }
@@ -1465,7 +1477,7 @@
     });
     return groups.map(function(g){
       var total = g.items.reduce(function(s,t){return s+t.total;},0);
-      var label = g.date.toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"});
+      var label = g.date.getDate()+" "+["JAN","FEB","MAR","APR","MEI","JUN","JUL","AGU","SEP","OKT","NOV","DES"][g.date.getMonth()]+" "+g.date.getFullYear();
       return '<div class="ledger-day"><span class="ld-date">'+esc(label)+'</span><span class="ld-total">'+rp(total)+'</span><span class="ld-count">'+g.items.length+'</span></div>'+
         g.items.map(ledgerItemHtml).join("");
     }).join("");
@@ -1499,6 +1511,11 @@
   }
   $("inpTxSearch").addEventListener("input", function(){ txQuery = this.value; renderLedger(); });
   $("fabJual").addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
+  $("txHeadSearch").addEventListener("click", function(){ var r=$("txSearchRow"); r.classList.toggle("open"); if(r.classList.contains("open")) $("inpTxSearch").focus(); });
+  $("txHeadCsv").addEventListener("click", function(){ var b=$("btnCsv2"); if(b) b.click(); });
+  $("txHeadBarcode").addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
+  $("txHeadMenu").addEventListener("click", function(){ var b=document.querySelector("[data-open-drawer]")||$("btnDrawer"); if(b) b.click(); });
+  $("txHeadDots").addEventListener("click", function(){ toast("Ketuk ikon struk hijau untuk melihat struk"); });
 
   function todayTxs(){ var k = todayKey(new Date()); return state.transactions.filter(function(t){return todayKey(t.date)===k;}); }
 
