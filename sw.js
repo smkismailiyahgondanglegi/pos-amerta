@@ -1,5 +1,5 @@
 /* POS Amerta service worker — cache aplikasi agar bisa dibuka seperti aplikasi Play Store */
-const CACHE = 'pos-amerta-v5';
+const CACHE = 'pos-amerta-v6';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-512-maskable.png', './logo-galon.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
