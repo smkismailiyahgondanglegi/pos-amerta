@@ -4,17 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
-<link rel="apple-touch-icon" href="logo-galon.png" />
-<link rel="manifest" href="manifest.json" />
-<meta name="theme-color" content="#083a6b" />
-<meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<meta name="apple-mobile-web-app-title" content="POS Amerta" />
+<link rel="icon" href="data:," />
 <title>POS Amerta — Kasir Depot Air Rebus Amerta</title>
-<meta property="og:title" content="POS Amerta — Kasir Depot Air Rebus Amerta" />
-<meta property="og:image" content="https://smkismailiyahgondanglegi.github.io/pos-amerta/logo-galon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -189,7 +180,6 @@
   .drawer-head{background:#2e2e2e;color:#fff;padding:20px 16px 18px;display:flex;gap:14px;align-items:center}
   .drawer-logo{width:86px;height:86px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center}
   .drawer-logo svg{width:64px;height:64px}
-  .drawer-logo img{width:100%;height:100%;object-fit:contain;border-radius:50%}
   .drawer-head .dh-name{font-size:19px;font-weight:800}
   .drawer-head .dh-sub{font-size:15px;font-weight:600;letter-spacing:.3px;margin-top:2px;white-space:nowrap}
   .btn-toko{margin-top:10px;background:#c62828;color:#fff;border:none;border-radius:7px;padding:8px 18px;min-height:42px;font-size:16.5px;font-weight:600;display:inline-flex;align-items:center;gap:9px;cursor:pointer}
@@ -244,41 +234,34 @@
   .pill-utang{background:var(--amber-bg);color:var(--amber)}
   .pill-keluar{background:var(--red-bg);color:var(--red)}
 
-  /* ledger transaksi — persis daftar transaksi referensi */
-  .tx-ledger-card{padding:0 !important;overflow:hidden;background:#fff;color:#111}
-  .tx-ledger-head{background:#0a4d8c;color:#fff;display:flex;align-items:center;gap:6px;padding:10px 14px}
-  .tx-ledger-head h2{font-size:24px;font-weight:600;margin-right:auto;margin-left:14px}
-  .tx-head-btn{width:44px;height:44px;min-height:44px;border:none;background:transparent;color:#fff;display:grid;place-items:center;padding:0}
-  .tx-head-btn svg{width:29px;height:29px}
-  .tx-search-row{display:none;padding:10px 14px;background:#fff}
-  .tx-search-row.open{display:block}
-  .ledger-day{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:#fff;padding:15px 18px 12px;border-top:14px solid #e8e8e8}
-  .ledger-day:first-child{border-top:none}
-  .ledger-day .ld-date{font-weight:700;font-size:19px;text-transform:uppercase}
-  .ledger-day .ld-total{font-weight:700;font-size:21px;color:#0a5da8}
-  .ledger-day .ld-count{font-weight:700;font-size:19px;text-align:right}
-  .led-item{padding:14px 18px 16px;border-bottom:1px solid #ddd;background:#fff}
+  /* ledger transaksi — grup per hari (ala daftar transaksi) */
+  .ledger-day{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:var(--blue-50);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:18px 0 2px}
+  .ledger-day:first-child{margin-top:2px}
+  .ledger-day .ld-date{font-weight:800;font-size:14.5px;text-transform:uppercase;letter-spacing:.3px}
+  .ledger-day .ld-total{font-weight:800;font-size:15.5px;color:var(--blue-700)}
+  @media (prefers-color-scheme: dark){.ledger-day .ld-total{color:var(--blue-500)}}
+  .ledger-day .ld-count{font-weight:800;font-size:14.5px;text-align:right}
+  .led-item{padding:11px 2px 12px;border-bottom:1px solid var(--line)}
+  .led-item:last-child{border-bottom:none}
   .led-r1{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:10px}
-  .led-amt{font-weight:700;font-size:21px;color:#0a5da8}
-  .led-time{font-size:19px;text-align:center}
-  .led-code{font-size:19px;text-align:right}
-  .led-r2{display:flex;justify-content:space-between;gap:10px;margin-top:5px}
-  .led-dash{color:#333;font-size:18px}
-  .led-items{font-size:18px;color:#777;text-transform:uppercase;text-align:right}
-  .led-r3{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
-  .led-left-icons{display:flex;align-items:center;gap:8px}
-  .led-gray-sq{width:30px;height:30px;border-radius:5px;background:#f0f0f0;display:inline-block}
-  .led-status{font-weight:700;font-size:18px}
-  .led-status.ok{color:#1e7d32}
-  .led-status.debt{color:#c62828}
-  .led-r4{margin-top:8px;display:flex;align-items:center;gap:7px}
-  .led-cust{font-size:18px;text-transform:uppercase}
-  .led-note-ic{width:30px;height:30px;color:#2e7d32;flex:none}
-  .led-ic-btn{width:34px;height:34px;min-height:34px;border-radius:5px;border:2px solid #2e7d32;background:#fff;color:#2e7d32;display:grid;place-items:center;padding:0;flex:none}
-  .led-ic-btn svg{width:20px;height:20px}
-  .led-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-  .fab-jual{position:fixed;right:18px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:45;width:72px;height:72px;min-height:72px;border-radius:50%;border:none;background:#c62828;color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.35);padding:0}
-  .fab-jual svg{width:34px;height:34px}
+  .led-amt{font-weight:800;font-size:16.5px;color:var(--blue-700)}
+  @media (prefers-color-scheme: dark){.led-amt{color:var(--blue-500)}}
+  .led-time{font-size:14.5px;text-align:center}
+  .led-code{font-size:14px;font-weight:600;text-align:right;letter-spacing:.2px}
+  .led-r2{display:flex;justify-content:space-between;gap:10px;margin-top:3px}
+  .led-dash{color:var(--muted)}
+  .led-items{font-size:13.5px;color:var(--muted);text-transform:uppercase;text-align:right}
+  .led-r3{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:7px}
+  .led-status{font-weight:800;font-size:14.5px}
+  .led-status.ok{color:var(--green)}
+  .led-status.debt{color:var(--red)}
+  .led-r4{margin-top:5px}
+  .led-cust{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.2px}
+  .led-ic-btn{width:36px;height:36px;min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--green-bg);color:var(--green);display:grid;place-items:center;padding:0;flex:none}
+  .led-ic-btn svg{width:19px;height:19px}
+  .led-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .fab-jual{position:fixed;right:16px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:45;width:64px;height:64px;min-height:64px;border-radius:50%;border:none;background:radial-gradient(circle at 32% 28%,#e05252,#b42323);color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(180,35,35,.45);padding:0}
+  .fab-jual svg{width:30px;height:30px}
   .fab-jual:active{transform:scale(.94)}
 
   /* ---------- Kasir ---------- */
@@ -412,7 +395,7 @@
   </div>
   <div class="backup-bar" id="backupBar">
     <div class="backup-in">
-      <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg> Data tersimpan otomatis di perangkat ini — unduh rekap berkala sebagai cadangan.</p>
+      <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg> Data tersimpan selama aplikasi terbuka — unduh rekap agar tidak kehilangan data.</p>
       <div class="backup-btns">
         <button class="btn-backup" type="button" id="btnBackupTop"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Backup</button>
         <button class="btn-backup" type="button" id="btnDismissBackup"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span> Ingatkan Lagi</button>
@@ -425,7 +408,7 @@
 <aside class="drawer" id="drawer" aria-label="Menu samping">
   <div class="drawer-head">
     <div class="drawer-logo" aria-hidden="true">
-      <img src="logo-galon.png" alt="Logo Galon Amerta" />
+      <svg viewBox="0 0 48 48"><path d="M6 26 24 9l18 17" fill="none" stroke="#d42a24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="24" width="7" height="15" rx="1.5" fill="#1565c0"/><rect x="20.5" y="24" width="7" height="15" rx="1.5" fill="#d42a24"/><rect x="29" y="24" width="7" height="15" rx="1.5" fill="#29a8d8"/></svg>
     </div>
     <div>
       <div class="dh-name">Admin</div>
@@ -602,19 +585,14 @@
         </button>
       </div>
     </div>
-    <div class="card tx-ledger-card" style="margin-top:16px">
-      <div class="tx-ledger-head">
-        <button class="tx-head-btn" type="button" id="txHeadMenu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-        <h2>Transaksi</h2>
-        <button class="tx-head-btn" type="button" id="txHeadBarcode" aria-label="Transaksi baru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 5v14M8 5v14M11 5v14M15 5v14M18 5v14M21 5v14"/></svg></button>
-        <button class="tx-head-btn" type="button" id="txHeadCsv" aria-label="Unduh rekap Excel CSV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/></svg></button>
-        <button class="tx-head-btn" type="button" id="txHeadSearch" aria-label="Cari transaksi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
-        <button class="tx-head-btn" type="button" id="txHeadDots" aria-label="Menu transaksi"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+    <div class="card" style="margin-top:16px">
+      <div class="card-head">
+        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3.5 2"/></svg> Riwayat Transaksi</h2>
       </div>
-      <div class="tx-search-row" id="txSearchRow">
-        <input class="fi" id="inpTxSearch" type="search" placeholder="Cari nama pelanggan, kode, produk, atau catatan…" />
-      </div>
-      <div id="txLedger"></div>
+      <label class="fl" for="inpTxSearch" style="margin-top:0">Cari Transaksi</label>
+      <input class="fi" id="inpTxSearch" type="search" placeholder="Cari nama pelanggan, kode, produk, atau catatan…" />
+      <div id="txLedger" style="margin-top:8px"></div>
+      <p class="hint">Ketuk ikon struk hijau untuk melihat struk lagi. Transaksi belum lunas bisa langsung ditandai lunas dari daftar ini.</p>
     </div>
     <button class="fab-jual" type="button" id="fabJual" aria-label="Transaksi baru — kembali ke formulir kasir">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/><path d="M12 4v6M9 7h6"/></svg>
@@ -688,7 +666,7 @@
           Unduh CSV
         </button>
       </div>
-      <p class="hint" style="margin:0 0 10px">Data tersimpan otomatis di perangkat ini — unduh CSV berkala sebagai rekap &amp; cadangan.</p>
+      <p class="hint" style="margin:0 0 10px">Data hanya tersimpan selama aplikasi terbuka — unduh CSV sebagai rekap &amp; cadangan sebelum menutup aplikasi.</p>
       <div id="historyList"></div>
     </div>
   </section>
@@ -715,7 +693,7 @@
     <button class="back-link" type="button" data-goto="laporan">‹ Kembali ke Laporan</button>
     <h2 class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7.5" width="14.5" height="11" rx="2"/><circle cx="9.2" cy="13" r="2.5"/><path d="M21.5 2.5 15 9"/><path d="M16 2.5h5.5V8"/></svg> Laporan Pengeluaran</h2>
     <div class="summary-grid" style="grid-template-columns:repeat(3,1fr)">
-      <div class="sum-card"><div class="lbl">Total Pengeluaran</div><div class="val" id="lapExpTotal" style="color:var(--red)">Rp0</div><div class="sub">semua catatan tersimpan</div></div>
+      <div class="sum-card"><div class="lbl">Total Pengeluaran</div><div class="val" id="lapExpTotal" style="color:var(--red)">Rp0</div><div class="sub">semua catatan sesi ini</div></div>
       <div class="sum-card"><div class="lbl">Hari Ini</div><div class="val" id="lapExpToday" style="color:var(--red)">Rp0</div><div class="sub">pengeluaran hari ini</div></div>
       <div class="sum-card"><div class="lbl">Jumlah Catatan</div><div class="val" id="lapExpCount">0</div><div class="sub">kali pengeluaran</div></div>
     </div>
@@ -787,16 +765,8 @@
         <div class="tot-box"><div class="tot-row grand"><span>Total Pembelian</span><span id="buyTotal">Rp0</span></div></div>
         <button class="btn btn-blue btn-block" type="button" id="btnBuy" style="margin-top:14px">Simpan Pembelian</button>
       </div>
-      <div class="card tx-ledger-card" style="margin-bottom:0">
-        <div class="tx-ledger-head">
-          <button class="tx-head-btn" type="button" id="buyHeadMenu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-          <h2>Pembelian</h2>
-          <button class="tx-head-btn" type="button" id="buyHeadBarcode" aria-label="Pembelian baru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 5v14M8 5v14M11 5v14M15 5v14M18 5v14M21 5v14"/></svg></button>
-          <button class="tx-head-btn" type="button" id="buyHeadCsv" aria-label="Unduh pembelian Excel CSV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/></svg></button>
-          <button class="tx-head-btn" type="button" id="buyHeadSearch" aria-label="Cari pembelian"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
-          <button class="tx-head-btn" type="button" id="buyHeadDots" aria-label="Menu pembelian"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
-        </div>
-        <div class="tx-search-row" id="buySearchRow"><input class="fi" id="inpBuySearch" type="search" placeholder="Cari nama barang atau keterangan…" /></div>
+      <div class="card" style="margin-bottom:0">
+        <div class="card-head"><h2>Riwayat Pembelian</h2></div>
         <div id="buyList"></div>
       </div>
     </div>
@@ -987,26 +957,26 @@
 
       <div class="card set-panel" id="panel-bantuan">
         <div class="card-head"><h2>Bantuan</h2></div>
-        <p style="font-size:14.5px;color:var(--muted)">Butuh bantuan soal aplikasi atau pesanan? Chat depot lewat WhatsApp. Data tersimpan otomatis di perangkat ini. Unduh Backup (CSV) berkala dari menu Backup Restore sebagai cadangan.</p>
+        <p style="font-size:14.5px;color:var(--muted)">Butuh bantuan soal aplikasi atau pesanan? Chat depot lewat WhatsApp. Agar data tidak hilang, unduh Backup (CSV) dari menu Backup Restore sebelum menutup aplikasi.</p>
         <a class="btn btn-green btn-block" href="https://wa.me/6285748751764" target="_blank" rel="noopener" style="margin-top:12px">Chat Bantuan via WhatsApp</a>
         <button class="btn btn-outline btn-block" type="button" data-setpanel="panel-backup" style="margin-top:10px">Buka Backup Restore</button>
       </div>
 
       <div class="card set-panel" id="panel-logs">
-        <div class="card-head"><h2>Logs — Aktivitas Tersimpan</h2></div>
+        <div class="card-head"><h2>Logs — Aktivitas Sesi Ini</h2></div>
         <div id="logsList"></div>
-        <p class="hint">Logs merangkum penjualan, pembelian, dan pengeluaran yang tersimpan di perangkat ini, urut dari yang terbaru.</p>
+        <p class="hint">Logs merangkum penjualan, pembelian, dan pengeluaran yang tercatat selama aplikasi terbuka, urut dari yang terbaru.</p>
       </div>
 
       <div class="card set-panel" id="panel-printer">
         <div class="card-head"><h2>Printer</h2></div>
-        <p style="font-size:14.5px;color:var(--muted)">Struk transaksi terakhir bisa diunduh sebagai file teks, lalu dicetak atau diteruskan ke pelanggan. Di dalam pratinjau aplikasi ini tombol cetak langsung tidak tersedia — pakai unduh struk.</p>
-        <button class="btn btn-blue btn-block" type="button" id="btnPrintLast" style="margin-top:12px">Unduh Struk Terakhir</button>
+        <p style="font-size:14.5px;color:var(--muted)">Struk transaksi terakhir bisa diunduh sebagai gambar (PNG), lalu disimpan, dicetak, atau diteruskan ke pelanggan. Di dalam pratinjau aplikasi ini tombol cetak langsung tidak tersedia — pakai unduh gambar struk.</p>
+        <button class="btn btn-blue btn-block" type="button" id="btnPrintLast" style="margin-top:12px">Unduh Gambar Struk Terakhir</button>
       </div>
 
       <div class="card set-panel" id="panel-backup">
         <div class="card-head"><h2>Backup Restore — Cadangan Data</h2></div>
-        <p style="font-size:14.5px;color:var(--muted)">Unduh seluruh transaksi &amp; pembelian tersimpan sebagai file CSV untuk rekap harian. File CSV bisa dibuka di Excel / Google Sheets sebagai arsip (restore) catatan penjualan.</p>
+        <p style="font-size:14.5px;color:var(--muted)">Unduh seluruh transaksi &amp; pembelian sesi ini sebagai file CSV untuk rekap harian. File CSV bisa dibuka di Excel / Google Sheets sebagai arsip (restore) catatan penjualan.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
           <button class="btn btn-blue" type="button" id="btnCsv2">Unduh Rekap CSV</button>
           <button class="btn btn-outline" type="button" id="btnCsvBuy">Unduh Pembelian CSV</button>
@@ -1023,15 +993,15 @@
         <input class="fi" id="setAddr" type="text" value="Jl. Sumber Iman RT 01 RW 01 Ganjaran, Gondanglegi, Malang" />
         <label class="fl" for="setWa">Nomor WhatsApp</label>
         <input class="fi" id="setWa" type="tel" value="0857-4875-1764" />
-        <p class="hint">Profil ini tampil di struk. Perubahan tersimpan di perangkat ini.</p>
+        <p class="hint">Profil ini tampil di struk. Perubahan berlaku untuk sesi ini.</p>
       </div>
 
       <div class="card set-panel" id="panel-hapus">
         <div class="card-head"><h2 style="color:var(--red)">Hapus Data</h2></div>
-        <p style="font-size:14.5px;color:var(--muted)">Menghapus semua transaksi, pembelian, dan pengeluaran yang tersimpan di perangkat ini. Produk, pelanggan, dan pengaturan tidak ikut terhapus. Unduh Backup dulu bila masih dibutuhkan.</p>
-        <button class="btn btn-block" type="button" id="btnWipeAsk" style="margin-top:12px;background:var(--red);color:#fff">Hapus Semua Data Tersimpan</button>
+        <p style="font-size:14.5px;color:var(--muted)">Menghapus semua transaksi, pembelian, dan pengeluaran yang tercatat di sesi ini. Produk, pelanggan, dan pengaturan tidak ikut terhapus. Unduh Backup dulu bila masih dibutuhkan.</p>
+        <button class="btn btn-block" type="button" id="btnWipeAsk" style="margin-top:12px;background:var(--red);color:#fff">Hapus Semua Data Sesi Ini</button>
         <div id="wipeConfirm" class="hidden" style="margin-top:12px">
-          <p style="font-size:14.5px;font-weight:700">Yakin hapus semua data tersimpan? Tindakan ini tidak bisa dibatalkan.</p>
+          <p style="font-size:14.5px;font-weight:700">Yakin hapus semua data sesi ini? Tindakan ini tidak bisa dibatalkan.</p>
           <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">
             <button class="btn" type="button" id="btnWipeYes" style="background:var(--red);color:#fff;flex:1">Ya, Hapus</button>
             <button class="btn btn-outline" type="button" id="btnWipeNo" style="flex:1">Batal</button>
@@ -1067,7 +1037,7 @@
     <button class="back-link" type="button" data-goto="home">‹ Kembali ke Beranda</button>
     <h2 class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5h.01M18 14.5h.01"/></svg> Pengeluaran</h2>
     <div class="summary-grid" style="grid-template-columns:repeat(2,1fr)">
-      <div class="sum-card"><div class="lbl">Total Pengeluaran</div><div class="val" id="expTotal" style="color:var(--red)">Rp0</div><div class="sub">semua catatan tersimpan</div></div>
+      <div class="sum-card"><div class="lbl">Total Pengeluaran</div><div class="val" id="expTotal" style="color:var(--red)">Rp0</div><div class="sub">semua catatan sesi ini</div></div>
       <div class="sum-card"><div class="lbl">Pengeluaran Hari Ini</div><div class="val" id="expToday" style="color:var(--red)">Rp0</div><div class="sub" id="expTodaySub">0 catatan</div></div>
     </div>
     <div class="pos-grid">
@@ -1144,7 +1114,7 @@
     <div class="modal-actions">
       <button class="btn btn-outline" type="button" id="btnReceiptClose">Tutup</button>
       <button class="btn btn-green" type="button" id="btnReceiptWa">Kirim via WA</button>
-      <button class="btn btn-outline" type="button" id="btnReceiptDl">Unduh Struk</button>
+      <button class="btn btn-outline" type="button" id="btnReceiptDl">Unduh Gambar Struk</button>
       <button class="btn btn-blue" type="button" id="btnReceiptNew">Transaksi Baru</button>
     </div>
   </div>
@@ -1185,52 +1155,8 @@
     expenses: [],
     cart: [],
     nextTx: 1, nextProd: 6, nextCust: 13, nextBuy: 1, nextExp: 1,
-    lastReceipt: null,
-    settings: { ongBase: 2000, ongKm: 1500, ongMin: 3000, ongFree: 100000 }
+    lastReceipt: null
   };
-
-  /* ---------- penyimpanan otomatis di perangkat ---------- */
-  var STORAGE_KEY = "pos-amerta-state-v1";
-  function reviveDates(list){
-    if(!Array.isArray(list)) return [];
-    list.forEach(function(item){ if(item && item.date) item.date = new Date(item.date); });
-    return list;
-  }
-  function loadState(){
-    try {
-      var raw = window.localStorage.getItem(STORAGE_KEY);
-      if(!raw) return;
-      var saved = JSON.parse(raw);
-      if(!saved || typeof saved !== "object") return;
-      ["products","customers","cart"].forEach(function(k){ if(Array.isArray(saved[k])) state[k] = saved[k]; });
-      ["transactions","purchases","expenses"].forEach(function(k){ state[k] = reviveDates(saved[k]); });
-      ["nextTx","nextProd","nextCust","nextBuy","nextExp"].forEach(function(k){
-        if(Number.isFinite(saved[k]) && saved[k] > 0) state[k] = saved[k];
-      });
-      if(saved.settings && typeof saved.settings === "object"){
-        ["ongBase","ongKm","ongMin","ongFree"].forEach(function(k){
-          if(Number.isFinite(saved.settings[k])) state.settings[k] = saved.settings[k];
-        });
-      }
-      state.lastReceipt = null;
-    } catch(e) {}
-  }
-  function saveState(){
-    try {
-      var baseEl = document.getElementById("setOngBase");
-      if(baseEl){
-        state.settings = {
-          ongBase: parseFloat(baseEl.value)||0,
-          ongKm: parseFloat(document.getElementById("setOngKm").value)||0,
-          ongMin: parseFloat(document.getElementById("setOngMin").value)||0,
-          ongFree: parseFloat(document.getElementById("setOngFree").value)||0
-        };
-      }
-      var copy = Object.assign({}, state, { lastReceipt: null });
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(copy));
-    } catch(e) {}
-  }
-  loadState();
 
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
@@ -1468,13 +1394,13 @@
     var sisa = tx.total-(tx.paid||0);
     var statusHtml = tx.status==="lunas"
       ? '<span class="led-status ok">Lunas</span>'
-      : '<span class="led-status debt">- '+rp(sisa)+'</span>';
+      : '<span class="led-status debt">− '+rp(sisa)+'</span>';
     var custLine = esc(tx.customerName.toUpperCase()) + (tx.note ? " — "+esc(tx.note.toUpperCase()) : "");
     return '<div class="led-item">'+
       '<div class="led-r1"><span class="led-amt">'+rp(tx.total)+'</span><span class="led-time">'+fmtTime(tx.date)+'</span><span class="led-code">'+esc(tx.code||"")+'</span></div>'+
       '<div class="led-r2"><span class="led-dash">–</span><span class="led-items">'+itemsTxt+'</span></div>'+
-      '<div class="led-r3"><span class="led-left-icons"><span class="led-gray-sq"></span><button type="button" class="led-ic-btn" data-struk="'+tx.id+'" aria-label="Lihat struk transaksi '+esc(tx.code||"")+'">'+receiptSvg+'</button></span>'+statusHtml+'</div>'+
-      '<div class="led-r4"><svg class="led-note-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h14v20l-2.3-1.7L14.4 22l-2.4-1.7L9.6 22l-2.3-1.7L5 22z"/><path d="M8 7h8v2H8zm0 4h8v2H8zm0 4h5v2H8z" fill="#fff"/></svg><span class="led-cust">'+custLine+'</span></div>'+
+      '<div class="led-r3"><button type="button" class="led-ic-btn" data-struk="'+tx.id+'" aria-label="Lihat struk transaksi '+esc(tx.code||"")+'">'+receiptSvg+'</button>'+statusHtml+'</div>'+
+      '<div class="led-r4"><span class="led-cust">'+custLine+'</span></div>'+
       (tx.status!=="lunas" ? '<div class="led-actions"><button type="button" class="mini-btn" data-lunasled="'+tx.id+'">Tandai Lunas</button></div>' : '')+
     '</div>';
   }
@@ -1487,7 +1413,7 @@
     });
     return groups.map(function(g){
       var total = g.items.reduce(function(s,t){return s+t.total;},0);
-      var label = g.date.getDate()+" "+["JAN","FEB","MAR","APR","MEI","JUN","JUL","AGU","SEP","OKT","NOV","DES"][g.date.getMonth()]+" "+g.date.getFullYear();
+      var label = g.date.toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"});
       return '<div class="ledger-day"><span class="ld-date">'+esc(label)+'</span><span class="ld-total">'+rp(total)+'</span><span class="ld-count">'+g.items.length+'</span></div>'+
         g.items.map(ledgerItemHtml).join("");
     }).join("");
@@ -1521,11 +1447,6 @@
   }
   $("inpTxSearch").addEventListener("input", function(){ txQuery = this.value; renderLedger(); });
   $("fabJual").addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
-  $("txHeadSearch").addEventListener("click", function(){ var r=$("txSearchRow"); r.classList.toggle("open"); if(r.classList.contains("open")) $("inpTxSearch").focus(); });
-  $("txHeadCsv").addEventListener("click", function(){ var b=$("btnCsv2"); if(b) b.click(); });
-  $("txHeadBarcode").addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
-  $("txHeadMenu").addEventListener("click", function(){ var b=document.querySelector("[data-open-drawer]")||$("btnDrawer"); if(b) b.click(); });
-  $("txHeadDots").addEventListener("click", function(){ toast("Ketuk ikon struk hijau untuk melihat struk"); });
 
   function todayTxs(){ var k = todayKey(new Date()); return state.transactions.filter(function(t){return todayKey(t.date)===k;}); }
 
@@ -1714,27 +1635,11 @@
     if(prevBuyProd) $("buyProduct").value = prevBuyProd;
     var q = parseFloat($("buyQty").value)||0, pr = parseFloat($("buyPrice").value)||0;
     $("buyTotal").textContent = rp(q*pr);
-    var bq = (window.__buyQuery||"").trim().toLowerCase();
-    var buys = state.purchases.filter(function(b){ return !bq || (b.item+" "+(b.note||"")).toLowerCase().indexOf(bq)>=0; });
-    if(!buys.length){ $("buyList").innerHTML = '<p class="empty-note" style="padding:16px 18px">'+(state.purchases.length?"Tidak ada pembelian yang cocok dengan pencarian.":"Belum ada pembelian tercatat.")+'</p>'; }
-    else {
-      var groups=[], map={};
-      buys.forEach(function(b){ var k=todayKey(b.date); if(!map[k]){ map[k]={date:b.date,items:[]}; groups.push(map[k]); } map[k].items.push(b); });
-      $("buyList").innerHTML = groups.map(function(g){
-        var total=g.items.reduce(function(sum,b){return sum+b.qty*b.price;},0);
-        var label=g.date.getDate()+" "+["JAN","FEB","MAR","APR","MEI","JUN","JUL","AGU","SEP","OKT","NOV","DES"][g.date.getMonth()]+" "+g.date.getFullYear();
-        return '<div class="ledger-day"><span class="ld-date">'+label+'</span><span class="ld-total">'+rp(total)+'</span><span class="ld-count">'+g.items.length+'</span></div>'+
-        g.items.map(function(b){
-          var amt=b.qty*b.price;
-          return '<div class="led-item">'+
-            '<div class="led-r1"><span class="led-amt">'+rp(amt)+'</span><span class="led-time">'+fmtTime(b.date)+'</span><span class="led-code">#'+b.id+'</span></div>'+
-            '<div class="led-r2"><span class="led-dash">-</span><span class="led-items">'+esc(b.item.toUpperCase())+':'+b.qty+'</span></div>'+
-            '<div class="led-r3"><span class="led-left-icons"><span class="led-gray-sq"></span><span class="led-ic-btn">'+receiptSvg+'</span></span><span class="led-status debt">- '+rp(amt)+'</span></div>'+
-            '<div class="led-r4"><svg class="led-note-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h14v20l-2.3-1.7L14.4 22l-2.4-1.7L9.6 22l-2.3-1.7L5 22z"/><path d="M8 7h8v2H8zm0 4h8v2H8zm0 4h5v2H8z" fill="#fff"/></svg><span class="led-cust">'+esc((b.note||b.item).toUpperCase())+'</span></div>'+
-          '</div>';
-        }).join("");
-      }).join("");
-    }
+    $("buyList").innerHTML = state.purchases.length ? state.purchases.map(function(b){
+      return '<div class="tx-item"><div class="tx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/><path d="M1 3h22l-2.2 5H3.2L1 3z"/></svg></div>'+
+      '<div class="tx-main"><div class="t1">'+esc(b.item)+'</div><div class="t2">'+b.qty+' × '+rp(b.price)+(b.note?" · "+esc(b.note):"")+' · '+fmtTime(b.date)+'</div></div>'+
+      '<div class="tx-amt"><div class="a1">'+rp(b.qty*b.price)+'</div><span class="pill pill-keluar">Keluar</span></div></div>';
+    }).join("") : '<p class="empty-note">Belum ada pembelian tercatat.</p>';
   }
   $("buyQty").addEventListener("input", renderBuy);
   $("buyPrice").addEventListener("input", renderBuy);
@@ -1751,13 +1656,6 @@
     renderAll();
     toast("Pembelian berhasil dicatat");
   });
-
-  $("buyHeadSearch").addEventListener("click", function(){ var r=$("buySearchRow"); r.classList.toggle("open"); if(r.classList.contains("open")) $("inpBuySearch").focus(); });
-  $("inpBuySearch").addEventListener("input", function(){ window.__buyQuery=this.value; renderBuy(); });
-  $("buyHeadCsv").addEventListener("click", function(){ var b=$("btnCsvBuy"); if(b) b.click(); });
-  $("buyHeadBarcode").addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); $("buyItem").focus(); });
-  $("buyHeadMenu").addEventListener("click", function(){ $("btnDrawer").click(); });
-  $("buyHeadDots").addEventListener("click", function(){ toast("Pembelian tercatat di daftar ini"); });
 
   /* ---------- produk & stok ---------- */
   function renderProducts(){
@@ -1942,12 +1840,204 @@
     lines.push("--------------------------------","Subtotal : "+rp(tx.subtotal));
     if(tx.ongkir>0) lines.push("Ongkir   : "+rp(tx.ongkir));
     lines.push("TOTAL    : "+rp(tx.total));
-    lines.push("Bayar ("+tx.method+") : "+rp(tx.paid||tx.total));
+    lines.push("Bayar ("+tx.method+") : "+rp(tx.status==="lunas" ? (tx.paid||tx.total) : (tx.paid||0)));
     if(tx.status==="lunas") lines.push("Kembalian: "+rp(Math.max(0,(tx.paid||tx.total)-tx.total)), "Status   : LUNAS");
     else lines.push("Status   : BELUM LUNAS (sisa "+rp(tx.total-(tx.paid||0))+")");
     if(tx.note) lines.push("Catatan  : "+tx.note);
     lines.push("--------------------------------","Terima kasih sudah membeli di Amerta.");
     return lines.join("\n");
+  }
+  /* Struk diunduh sebagai gambar PNG (digambar di canvas), bukan file teks. */
+  function receiptFont(weight, size){ return weight + " " + size + "px 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif"; }
+  function wrapReceiptLines(ctx, text, maxWidth){
+    var words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    if(!words.length) return [""];
+    var lines = [], cur = "";
+    words.forEach(function(w){
+      while(ctx.measureText(w).width > maxWidth && w.length > 1){
+        var cut = w.length - 1;
+        while(cut > 1 && ctx.measureText(w.slice(0, cut)).width > maxWidth) cut--;
+        if(cur){ lines.push(cur); cur = ""; }
+        lines.push(w.slice(0, cut));
+        w = w.slice(cut);
+      }
+      var test = cur ? cur + " " + w : w;
+      if(ctx.measureText(test).width <= maxWidth || !cur){ cur = test; }
+      else { lines.push(cur); cur = w; }
+    });
+    if(cur) lines.push(cur);
+    return lines;
+  }
+  function roundRectPath(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y); ctx.arcTo(x + w, y, x + w, y + r, r);
+    ctx.lineTo(x + w, y + h - r); ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+    ctx.lineTo(x + r, y + h); ctx.arcTo(x, y + h, x, y + h - r, r);
+    ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r);
+    ctx.closePath();
+  }
+  function downloadReceiptImage(tx){
+    var W = 720, PAD = 48, CW = W - PAD * 2;
+    var shop = $("setShop").value || "Depot Air Rebus Amerta";
+    var addr = $("setAddr").value || "";
+    var wa = "WA: " + ($("setWa").value || "");
+    var measure = document.createElement("canvas").getContext("2d");
+
+    measure.font = receiptFont(800, 37);
+    var shopLines = wrapReceiptLines(measure, shop, CW);
+    measure.font = receiptFont(500, 23);
+    var addrLines = addr ? wrapReceiptLines(measure, addr, CW) : [];
+    var headerH = 36 + 56 + 14 + shopLines.length * 44 + 8 + addrLines.length * 30 + 4 + 30 + 36;
+
+    var meta = [["Tanggal", tx.date.toLocaleDateString("id-ID") + " " + fmtTime(tx.date)],
+                ["Pelanggan", tx.customerName]];
+    if(tx.code) meta.push(["No. Struk", tx.code]);
+    measure.font = receiptFont(700, 25);
+    var metaRows = meta.map(function(m){
+      var lines = wrapReceiptLines(measure, m[1], 350);
+      return {label: m[0], lines: lines, h: Math.max(34, lines.length * 32) + 6};
+    });
+    var metaH = metaRows.reduce(function(s, r){ return s + r.h; }, 0);
+
+    measure.font = receiptFont(700, 26);
+    var itemRows = tx.items.map(function(l){
+      var lines = wrapReceiptLines(measure, l.name, CW - 190);
+      return {lines: lines, detail: l.qty + " × " + rp(l.price), amount: rp(l.price * l.qty),
+              h: lines.length * 33 + 6 + 28};
+    });
+    var itemsH = itemRows.reduce(function(s, r){ return s + r.h; }, 0) + Math.max(0, itemRows.length - 1) * 16;
+
+    var paid = tx.status === "lunas" ? (tx.paid || tx.total) : (tx.paid || 0);
+    var totalsBefore = [["Subtotal", rp(tx.subtotal)]];
+    if(tx.ongkir > 0) totalsBefore.push(["Ongkir", rp(tx.ongkir)]);
+    var totalsAfter = [["Bayar (" + tx.method + ")", rp(paid)]];
+    if(tx.status === "lunas") totalsAfter.push(["Kembalian", rp(Math.max(0, paid - tx.total))]);
+    else totalsAfter.push(["Sisa", rp(tx.total - (tx.paid || 0))]);
+    var totalsH = totalsBefore.length * 38 + 8 + 64 + 10 + totalsAfter.length * 38;
+
+    measure.font = receiptFont(500, 23);
+    var noteLines = tx.note ? wrapReceiptLines(measure, "Catatan: " + tx.note, CW) : [];
+    var noteH = noteLines.length ? 14 + noteLines.length * 30 : 0;
+
+    var H = headerH + 30 + metaH + 34 + itemsH + 42 + totalsH + noteH + 22 + 52 + 26 + 32 + 44 + 12;
+
+    var canvas = document.createElement("canvas");
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext("2d");
+    ctx.textBaseline = "top";
+
+    /* latar putih + kop biru */
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+    var grad = ctx.createLinearGradient(0, 0, W, headerH);
+    grad.addColorStop(0, "#1273d1"); grad.addColorStop(1, "#083a6b");
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, headerH);
+    ctx.fillStyle = "#0a4d8c"; ctx.fillRect(0, H - 12, W, 12);
+
+    /* lencana tetes air */
+    ctx.beginPath(); ctx.arc(W / 2, 64, 28, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255,255,255,.18)"; ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(W / 2, 46);
+    ctx.bezierCurveTo(W / 2 + 11, 60, W / 2 + 14, 66, W / 2 + 14, 72);
+    ctx.bezierCurveTo(W / 2 + 14, 81, W / 2 + 8, 86, W / 2, 86);
+    ctx.bezierCurveTo(W / 2 - 8, 86, W / 2 - 14, 81, W / 2 - 14, 72);
+    ctx.bezierCurveTo(W / 2 - 14, 66, W / 2 - 11, 60, W / 2, 46);
+    ctx.closePath(); ctx.fillStyle = "#ffffff"; ctx.fill();
+
+    var y = 36 + 56 + 14;
+    ctx.textAlign = "center"; ctx.fillStyle = "#ffffff";
+    ctx.font = receiptFont(800, 37);
+    shopLines.forEach(function(line){ ctx.fillText(line, W / 2, y); y += 44; });
+    y += 8;
+    ctx.font = receiptFont(500, 23); ctx.fillStyle = "rgba(255,255,255,.92)";
+    addrLines.forEach(function(line){ ctx.fillText(line, W / 2, y); y += 30; });
+    y += 4;
+    ctx.font = receiptFont(600, 23); ctx.fillStyle = "#ffffff";
+    ctx.fillText(wa, W / 2, y);
+
+    function dashedLine(yy){
+      ctx.save();
+      ctx.strokeStyle = "#c3d9ee"; ctx.lineWidth = 2; ctx.setLineDash([8, 8]);
+      ctx.beginPath(); ctx.moveTo(PAD, yy); ctx.lineTo(W - PAD, yy); ctx.stroke();
+      ctx.restore();
+    }
+    function pairRow(label, value, yy, labelColor, valueColor, weight, size){
+      ctx.textAlign = "left"; ctx.font = receiptFont(600, size || 25);
+      ctx.fillStyle = labelColor; ctx.fillText(label, PAD, yy);
+      ctx.textAlign = "right"; ctx.font = receiptFont(weight || 700, size || 25);
+      ctx.fillStyle = valueColor; ctx.fillText(value, W - PAD, yy);
+    }
+
+    y = headerH + 30;
+    metaRows.forEach(function(r){
+      ctx.textAlign = "left"; ctx.font = receiptFont(600, 24); ctx.fillStyle = "#5b7189";
+      ctx.fillText(r.label, PAD, y);
+      ctx.textAlign = "right"; ctx.font = receiptFont(700, 25); ctx.fillStyle = "#10233a";
+      r.lines.forEach(function(line, i){ ctx.fillText(line, W - PAD, y + i * 32); });
+      y += r.h;
+    });
+
+    y += 10; dashedLine(y); y += 24;
+    itemRows.forEach(function(r, idx){
+      ctx.textAlign = "left"; ctx.font = receiptFont(700, 26); ctx.fillStyle = "#10233a";
+      r.lines.forEach(function(line, i){ ctx.fillText(line, PAD, y + i * 33); });
+      ctx.textAlign = "right"; ctx.font = receiptFont(800, 26); ctx.fillStyle = "#0a4d8c";
+      ctx.fillText(r.amount, W - PAD, y);
+      ctx.textAlign = "left"; ctx.font = receiptFont(500, 22); ctx.fillStyle = "#5b7189";
+      ctx.fillText(r.detail, PAD, y + r.lines.length * 33 + 6);
+      y += r.h + (idx < itemRows.length - 1 ? 16 : 0);
+    });
+
+    y += 18; dashedLine(y); y += 24;
+    totalsBefore.forEach(function(r){ pairRow(r[0], r[1], y, "#5b7189", "#10233a"); y += 38; });
+    y += 8;
+    roundRectPath(ctx, PAD, y, CW, 64, 14);
+    ctx.fillStyle = "#eef6ff"; ctx.fill();
+    ctx.strokeStyle = "#d7e6f5"; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.textAlign = "left"; ctx.font = receiptFont(800, 30); ctx.fillStyle = "#083a6b";
+    ctx.fillText("TOTAL", PAD + 20, y + 15);
+    ctx.textAlign = "right";
+    ctx.fillText(rp(tx.total), W - PAD - 20, y + 15);
+    y += 64 + 10;
+    totalsAfter.forEach(function(r){ pairRow(r[0], r[1], y, "#5b7189", "#10233a"); y += 38; });
+
+    if(noteLines.length){
+      y += 14;
+      ctx.textAlign = "left"; ctx.font = receiptFont(500, 23); ctx.fillStyle = "#5b7189";
+      noteLines.forEach(function(line){ ctx.fillText(line, PAD, y); y += 30; });
+    }
+
+    y += 22;
+    var statusText = tx.status === "lunas" ? "LUNAS" : "BELUM LUNAS";
+    ctx.font = receiptFont(800, 25);
+    var pillW = ctx.measureText(statusText).width + 64;
+    roundRectPath(ctx, (W - pillW) / 2, y, pillW, 52, 26);
+    ctx.fillStyle = tx.status === "lunas" ? "#e3f6ee" : "#fdf3e0"; ctx.fill();
+    ctx.textAlign = "center";
+    ctx.fillStyle = tx.status === "lunas" ? "#147a4f" : "#9a6508";
+    ctx.fillText(statusText, W / 2, y + 12);
+    y += 52 + 26;
+
+    ctx.font = receiptFont(600, 24); ctx.fillStyle = "#0a4d8c";
+    ctx.fillText("Terima kasih sudah membeli di Amerta.", W / 2, y);
+
+    var filename = "struk-amerta-" + String(tx.code || tx.id).replace(/[^A-Za-z0-9-_]/g, "-") + ".png";
+    function save(href, revoke){
+      var a = document.createElement("a");
+      a.href = href; a.download = filename;
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ if(revoke) URL.revokeObjectURL(href); a.remove(); }, 400);
+      toast("Gambar struk diunduh");
+    }
+    if(canvas.toBlob){
+      canvas.toBlob(function(blob){
+        if(blob) save(URL.createObjectURL(blob), true);
+        else save(canvas.toDataURL("image/png"), false);
+      }, "image/png");
+    } else {
+      save(canvas.toDataURL("image/png"), false);
+    }
   }
   function showReceipt(tx){
     state.lastReceipt = tx;
@@ -1961,7 +2051,7 @@
       '<div class="r-row"><span>Subtotal</span><span>'+rp(tx.subtotal)+'</span></div>'+
       (tx.ongkir>0? '<div class="r-row"><span>Ongkir</span><span>'+rp(tx.ongkir)+'</span></div>':'')+
       '<div class="r-row r-total"><span>Total</span><span>'+rp(tx.total)+'</span></div>'+
-      '<div class="r-row"><span>Bayar ('+esc(tx.method)+')</span><span>'+rp(tx.paid||tx.total)+'</span></div>'+
+      '<div class="r-row"><span>Bayar ('+esc(tx.method)+')</span><span>'+rp(tx.status==="lunas" ? (tx.paid||tx.total) : (tx.paid||0))+'</span></div>'+
       (tx.status==="lunas"
         ? '<div class="r-row"><span>Kembalian</span><span>'+rp(Math.max(0,(tx.paid||tx.total)-tx.total))+'</span></div><div class="r-row"><span>Status</span><span><strong>LUNAS</strong></span></div>'
         : '<div class="r-row"><span>Status</span><span><strong>BELUM LUNAS</strong> — sisa '+rp(tx.total-(tx.paid||0))+'</span></div>')+
@@ -1983,7 +2073,7 @@
   });
   $("btnReceiptDl").addEventListener("click", function(){
     if(!state.lastReceipt) return;
-    download("struk-amerta-"+state.lastReceipt.id+".txt", receiptText(state.lastReceipt), "text/plain");
+    downloadReceiptImage(state.lastReceipt);
   });
 
   /* ---------- CSV / download ---------- */
@@ -2049,7 +2139,7 @@
     state.purchases.forEach(function(b){ ev.push({d:b.date, txt:"Pembelian " + b.item + " ×" + b.qty + " · " + rp(b.qty*b.price)}); });
     state.expenses.forEach(function(e){ ev.push({d:e.date, txt:"Pengeluaran " + e.name + " (" + e.cat + ") · " + rp(e.amt)}); });
     ev.sort(function(a,b){ return b.d - a.d; });
-    if(!ev.length){ box.innerHTML = '<p class="empty-note">Belum ada aktivitas tercatat.</p>'; return; }
+    if(!ev.length){ box.innerHTML = '<p class="empty-note">Belum ada aktivitas tercatat di sesi ini.</p>'; return; }
     box.innerHTML = ev.slice(0,30).map(function(e){
       return '<div class="tx-item"><div class="tx-main"><div class="t1" style="font-size:13.5px">' + esc(e.txt) + '</div><div class="t2">' + fmtDate(e.d) + " · " + fmtTime(e.d) + '</div></div></div>';
     }).join("");
@@ -2066,8 +2156,7 @@
   });
   $("btnPrintLast").addEventListener("click", function(){
     if(!state.lastReceipt){ toast("Belum ada struk — lakukan penjualan dulu"); return; }
-    download("struk-amerta-" + state.lastReceipt.id + ".txt", receiptText(state.lastReceipt), "text/plain");
-    toast("Struk terakhir diunduh");
+    downloadReceiptImage(state.lastReceipt);
   });
   $("btnRemovePremium").addEventListener("click", function(){ toast("Tidak ada Premium aktif di perangkat ini — semua fitur gratis."); });
   $("btnWipeAsk").addEventListener("click", function(){ $("wipeConfirm").classList.remove("hidden"); });
@@ -2077,38 +2166,17 @@
     state.nextTx = 1; state.nextBuy = 1; state.nextExp = 1; state.lastReceipt = null;
     $("wipeConfirm").classList.add("hidden");
     renderAll();
-    toast("Semua data tersimpan sudah dihapus");
+    toast("Semua data sesi ini sudah dihapus");
   });
 
   /* ---------- render all ---------- */
-  function applySavedSettings(){
-    $("setOngBase").value = state.settings.ongBase;
-    $("setOngKm").value = state.settings.ongKm;
-    $("setOngMin").value = state.settings.ongMin;
-    $("setOngFree").value = state.settings.ongFree;
-  }
   function renderAll(){
     renderHome(); renderProdGrid(); renderCart(); renderCustomerSelect();
     renderQuick(); renderReport(); renderLedger(); renderLapStok(); renderLapPengeluaran(); renderLapPiutang(); renderLapPembayaran(); renderBuy(); renderProducts(); renderStock(); renderCustomers(); renderCash();
     renderExpenses(); renderDebt(); renderCatalog();
-    saveState();
   }
-  applySavedSettings();
-  ["setOngBase","setOngKm","setOngMin","setOngFree"].forEach(function(id){
-    $(id).addEventListener("input", saveState);
-    $(id).addEventListener("change", saveState);
-  });
-  document.addEventListener("click", function(){ setTimeout(saveState, 0); });
-  window.addEventListener("pagehide", saveState);
   renderAll();
 })();
-</script>
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').catch(function (e) { console.log('SW gagal:', e); });
-  });
-}
 </script>
 </body>
 </html>
